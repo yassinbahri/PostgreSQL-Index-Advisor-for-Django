@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add stable recommendation fingerprints and configurable ignore rules, with
+  ignored-candidate counts in text and JSON output.
+
 - Mapped PostgreSQL tables and columns to managed Django models and fields.
 - Added reviewable `models.Index(fields=[...])` suggestions alongside SQL.
 - Reported unmapped tables, ambiguous table ownership, and unmapped columns

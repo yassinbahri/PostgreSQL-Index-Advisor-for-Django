@@ -156,6 +156,22 @@ See [Understanding recommendations](docs/recommendations.md) for the evidence
 model, existing-index rules, JSON fields, and the checks to perform before
 using a SQL preview.
 
+### Ignore a reviewed recommendation
+
+Copy its fingerprint from the text or JSON output into Django settings:
+
+```python
+INDEX_OPTIMIZER_IGNORE_FINGERPRINTS = [
+    # "v1:<64 lowercase hexadecimal digits copied from the report>",
+]
+```
+
+A `v1` fingerprint hashes a compact JSON array of the database alias, schema,
+table, and ordered column names (in that order) using SHA-256. A change in
+workload measurements does not change it. Matching candidates are counted as
+ignored and omitted from the recommendations in both formats. JSON includes
+`ignored_count`; `--fail-on-recommendations` applies only to remaining items.
+
 ### Current conservative limits
 
 - Only filter predicates that can be mapped unambiguously to one table are

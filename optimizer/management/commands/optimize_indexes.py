@@ -1,5 +1,8 @@
+import hashlib
 import json
+import re
 
+from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import DEFAULT_DB_ALIAS, connections
 from django.db.utils import ConnectionDoesNotExist
@@ -14,6 +17,32 @@ from optimizer.recommender import recommend_indexes
 from optimizer.rendering import create_index_sql
 
 JSON_REPORT_VERSION = 1
+IGNORE_SETTING = "INDEX_OPTIMIZER_IGNORE_FINGERPRINTS"
+FINGERPRINT_PATTERN = re.compile(r"v1:[0-9a-f]{64}")
+
+
+def recommendation_fingerprint(database, recommendation):
+    identity = [
+        database,
+        recommendation.schema,
+        recommendation.table,
+        recommendation.columns,
+    ]
+    serialized = json.dumps(identity, ensure_ascii=True, separators=(",", ":"))
+    return f"v1:{hashlib.sha256(serialized.encode('utf-8')).hexdigest()}"
+
+
+def configured_ignored_fingerprints():
+    fingerprints = getattr(settings, IGNORE_SETTING, ()) if settings.configured else ()
+    if not isinstance(fingerprints, (list, tuple)) or any(
+        not isinstance(value, str) or not FINGERPRINT_PATTERN.fullmatch(value)
+        for value in fingerprints
+    ):
+        raise CommandError(
+            f"{IGNORE_SETTING} must be a list or tuple of fingerprints copied "
+            "from optimize_indexes output (v1: followed by 64 lowercase hex digits)."
+        )
+    return frozenset(fingerprints)
 
 
 class Command(BaseCommand):
@@ -60,6 +89,7 @@ class Command(BaseCommand):
         if min_calls <= 0:
             raise CommandError("--min-calls must be a positive integer.")
 
+        ignored_fingerprints = configured_ignored_fingerprints()
         try:
             database_connection = connections[database]
         except ConnectionDoesNotExist as exc:
@@ -83,24 +113,40 @@ class Command(BaseCommand):
             model_map=model_map,
         )
 
+        visible = []
+        for recommendation in recommendations:
+            fingerprint = recommendation_fingerprint(database, recommendation)
+            if fingerprint not in ignored_fingerprints:
+                visible.append((recommendation, fingerprint))
+        ignored_count = len(recommendations) - len(visible)
+        recommendations = [recommendation for recommendation, _ in visible]
+
         if output_format == "json":
             recommendation_payload = []
-            for recommendation in recommendations:
+            for recommendation, fingerprint in visible:
                 item = recommendation.as_dict()
+                item["fingerprint"] = fingerprint
                 item["create_sql"] = create_index_sql(
                     recommendation, database_connection.ops.quote_name
                 )
                 recommendation_payload.append(item)
             payload = {
                 "report_version": JSON_REPORT_VERSION,
+                "ignored_count": ignored_count,
                 "recommendations": recommendation_payload,
             }
             self.stdout.write(json.dumps(payload, indent=2))
             self._fail_if_requested(recommendations, fail_on_recommendations)
             return
 
+        self.stdout.write(f"Ignored {ignored_count} recommendation(s).")
         if not recommendations:
-            self.stdout.write(self.style.SUCCESS("No missing indexes detected."))
+            message = (
+                "No unignored recommendations."
+                if ignored_count
+                else "No missing indexes detected."
+            )
+            self.stdout.write(self.style.SUCCESS(message))
             return
 
         self.stdout.write(
@@ -108,12 +154,13 @@ class Command(BaseCommand):
                 f"{len(recommendations)} recommendation(s). Review before applying."
             )
         )
-        for recommendation in recommendations:
+        for recommendation, fingerprint in visible:
             columns = ", ".join(recommendation.columns)
             self.stdout.write(
                 f"\n{recommendation.schema}.{recommendation.table} ({columns})"
             )
             self.stdout.write(f"  Suggested name: {recommendation.index_name}")
+            self.stdout.write(f"  Fingerprint: {fingerprint}")
             self.stdout.write(f"  Evidence: {recommendation.reason}")
             self._write_score(recommendation)
             self._write_django_mapping(recommendation)
