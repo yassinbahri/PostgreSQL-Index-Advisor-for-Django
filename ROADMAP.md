@@ -33,12 +33,13 @@ heuristics:
 6. [x] Provide human-readable and JSON reports with safely quoted SQL previews.
 7. [x] Prevent the analyzer from learning from its own catalog queries.
 8. [x] Run PostgreSQL 14, 15, 16, and 17 integration tests in CI.
-9. [ ] Map tables and columns back to Django model and field names.
+9. [x] Map tables and columns back to Django model and field names.
 
 ## 0.3 trust and validation
 
-- collect table size, row estimates, write activity, and index usage;
-- rank by workload impact while suppressing tiny or write-heavy tables;
+- [x] recommendation fingerprints and configuration-based ignore rules;
+- [x] collect table size, row estimates, write activity, and index usage;
+- [x] rank by workload impact while suppressing tiny or write-heavy tables;
 - validate candidates with hypothetical indexes through optional HypoPG;
 - show before-and-after planner cost and whether PostgreSQL would use the index;
 - export a Django `AddIndex` migration for mapped models;
@@ -50,7 +51,6 @@ heuristics:
 - join and ordering analysis;
 - partial and covering-index candidates when evidence supports them;
 - a local Django admin report with acknowledge/dismiss decisions;
-- recommendation fingerprints and configuration-based ignore rules;
 - unused, duplicate, invalid, and overlapping index diagnostics.
 
 Automatic index creation is intentionally not on the roadmap until preview,

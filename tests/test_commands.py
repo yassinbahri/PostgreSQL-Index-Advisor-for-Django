@@ -1,11 +1,15 @@
 import json
 from dataclasses import replace
+from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 import pytest
 from django.core.management.base import CommandError
 
-from optimizer.management.commands.optimize_indexes import Command
+from optimizer.management.commands.optimize_indexes import (
+    Command,
+    recommendation_fingerprint,
+)
 from optimizer.types import IndexRecommendation, RecommendationScore, TableStatistics
 
 
@@ -138,9 +142,11 @@ def test_handle_outputs_versioned_machine_readable_json(capsys, recommendation):
 
     assert json.loads(capsys.readouterr().out) == {
         "report_version": 1,
+        "ignored_count": 0,
         "recommendations": [
             {
                 "schema": "public",
+                "fingerprint": recommendation_fingerprint("default", recommendation),
                 "table": "library_book",
                 "columns": ["author_id"],
                 "index_name": "dio_library_book_author_id_idx",
@@ -181,6 +187,7 @@ def test_handle_outputs_versioned_empty_json_report(capsys):
 
     assert json.loads(capsys.readouterr().out) == {
         "report_version": 1,
+        "ignored_count": 0,
         "recommendations": [],
     }
 
@@ -207,9 +214,11 @@ def test_handle_keeps_text_output_human_readable(capsys, recommendation):
         Command().handle(format="text")
 
     assert capsys.readouterr().out == (
+        "Ignored 0 recommendation(s).\n"
         "1 recommendation(s). Review before applying.\n"
         "\npublic.library_book (author_id)\n"
         "  Suggested name: dio_library_book_author_id_idx\n"
+        f"  Fingerprint: {recommendation_fingerprint('default', recommendation)}\n"
         "  Evidence: Repeated filter without an existing index.\n"
         '  SQL preview: CREATE INDEX CONCURRENTLY "example";\n'
     )
@@ -404,7 +413,70 @@ def test_fail_on_recommendations_succeeds_when_report_is_empty(output_format, ca
     if output_format == "json":
         assert json.loads(output) == {
             "report_version": 1,
+            "ignored_count": 0,
             "recommendations": [],
         }
     else:
         assert "No missing indexes" in output
+
+
+@pytest.mark.parametrize("bad", ["v1:anything", {"rule": "value"}, ["bogus"], [1]])
+def test_handle_rejects_invalid_ignore_setting_before_querying(bad):
+    with (
+        patch(
+            "optimizer.management.commands.optimize_indexes.settings",
+            SimpleNamespace(configured=True, INDEX_OPTIMIZER_IGNORE_FINGERPRINTS=bad),
+        ),
+        patch(
+            "optimizer.management.commands.optimize_indexes.get_frequent_queries"
+        ) as collect,
+        pytest.raises(CommandError, match="INDEX_OPTIMIZER_IGNORE_FINGERPRINTS"),
+    ):
+        Command().handle()
+    collect.assert_not_called()
+
+
+def test_ignored_candidate_does_not_hide_other_columns_or_fail_ci(
+    capsys, recommendation
+):
+    identity = recommendation_fingerprint("default", recommendation)
+    other = replace(recommendation, columns=("title",))
+    with (
+        patch(
+            "optimizer.management.commands.optimize_indexes.settings",
+            SimpleNamespace(
+                configured=True, INDEX_OPTIMIZER_IGNORE_FINGERPRINTS=[identity]
+            ),
+        ),
+        patch("optimizer.management.commands.optimize_indexes.get_frequent_queries"),
+        patch("optimizer.management.commands.optimize_indexes.extract_query_patterns"),
+        patch(
+            "optimizer.management.commands.optimize_indexes.recommend_indexes",
+            return_value=[recommendation, other],
+        ) as recommend,
+    ):
+        Command().handle(format="json")
+        report = json.loads(capsys.readouterr().out)
+        assert report["ignored_count"] == 1
+        assert [item["columns"] for item in report["recommendations"]] == [["title"]]
+
+        recommend.return_value = [recommendation]
+        Command().handle(fail_on_recommendations=True)
+        assert capsys.readouterr().out == (
+            "Ignored 1 recommendation(s).\nNo unignored recommendations.\n"
+        )
+
+
+def test_fingerprint_distinguishes_database_schema_table_and_column_order(
+    recommendation,
+):
+    original = replace(recommendation, columns=("a", "b"))
+    fingerprint = recommendation_fingerprint("default", original)
+    assert fingerprint == recommendation_fingerprint(
+        "default", replace(original, calls=1000, reason="Changed evidence")
+    )
+    assert fingerprint != recommendation_fingerprint("analytics", original)
+    for change in ({"schema": "other"}, {"table": "other"}, {"columns": ("b", "a")}):
+        assert fingerprint != recommendation_fingerprint(
+            "default", replace(original, **change)
+        )

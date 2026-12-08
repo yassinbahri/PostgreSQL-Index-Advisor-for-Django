@@ -122,11 +122,13 @@ recommendations:
 ```json
 {
   "report_version": 1,
+  "ignored_count": 0,
   "recommendations": [
     {
       "schema": "public",
       "table": "library_book",
       "columns": ["author_id"],
+      "fingerprint": "v1:807a74c76b33e2e51420a22b794a71a472c807181e45e241708938f74ec93ba0",
       "index_name": "dio_library_book_author_id_idx",
       "calls": 120,
       "total_exec_time": 3480.5,
@@ -165,6 +167,9 @@ recommendations:
 ```
 
 An empty report uses the same envelope with an empty `recommendations` array.
+The `ignored_count` field counts candidates omitted by the configured ignore
+list. The `fingerprint` identifies a recommendation independently of workload
+metrics and can be copied into `INDEX_OPTIMIZER_IGNORE_FINGERPRINTS`.
 `report_version` versions the JSON schema independently of the package version.
 Before report version 1, `--format json` returned a bare array; consumers
 migrating from that output should now read the `recommendations` field.
