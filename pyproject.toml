@@ -1,1 +1,75 @@
-W2J1aWxkLXN5c3RlbV0KcmVxdWlyZXMgPSBbInNldHVwdG9vbHM+PTc3IiwgIndoZWVsIl0KYnVpbGQtYmFja2VuZCA9ICJzZXR1cHRvb2xzLmJ1aWxkX21ldGEiCgpbcHJvamVjdF0KbmFtZSA9ICJkamFuZ28taW5kZXgtb3B0aW1pemVyIgp2ZXJzaW9uID0gIjAuMi4xIgpkZXNjcmlwdGlvbiA9ICJBIHdvcmtsb2FkLWRyaXZlbiBQb3N0Z3JlU1FMIGluZGV4IGFkdmlzb3IgZm9yIERqYW5nby4iCnJlYWRtZSA9ICJSRUFETUUubWQiCnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTAiCmxpY2Vuc2UgPSAiQlNELTItQ2xhdXNlIgpsaWNlbnNlLWZpbGVzID0gWyJMSUNFTlNFIl0KYXV0aG9ycyA9IFt7bmFtZSA9ICJZYXNzaW4gQmFocmkifV0Ka2V5d29yZHMgPSBbCiAgICAiZGphbmdvIiwKICAgICJwb3N0Z3Jlc3FsIiwKICAgICJwb3N0Z3JlcyIsCiAgICAiZGF0YWJhc2UiLAogICAgImluZGV4ZXMiLAogICAgImluZGV4LWFkdmlzb3IiLAogICAgImluZGV4LW9wdGltaXphdGlvbiIsCiAgICAicGVyZm9ybWFuY2UiLAogICAgInF1ZXJ5LXBlcmZvcm1hbmNlIiwKICAgICJxdWVyeS1vcHRpbWl6YXRpb24iLAogICAgInBnLXN0YXQtc3RhdGVtZW50cyIsCiAgICAiaHlwb3BnIiwKICAgICJkYXRhYmFzZS1wZXJmb3JtYW5jZSIsCl0KY2xhc3NpZmllcnMgPSBbCiAgICAiRGV2ZWxvcG1lbnQgU3RhdHVzIDo6IDMgLSBBbHBoYSIsCiAgICAiRnJhbWV3b3JrIDo6IERqYW5nbyIsCiAgICAiSW50ZW5kZWQgQXVkaWVuY2UgOjogRGV2ZWxvcGVycyIsCiAgICAiT3BlcmF0aW5nIFN5c3RlbSA6OiBPUyBJbmRlcGVuZGVudCIsCiAgICAiUHJvZ3JhbW1pbmcgTGFuZ3VhZ2UgOjogUHl0aG9uIDo6IDMiLAogICAgIlByb2dyYW1taW5nIExhbmd1YWdlIDo6IFB5dGhvbiA6OiAzLjEwIiwKICAgICJQcm9ncmFtbWluZyBMYW5ndWFnZSA6OiBQeXRob24gOjogMy4xMSIsCiAgICAiUHJvZ3JhbW1pbmcgTGFuZ3VhZ2UgOjogUHl0aG9uIDo6IDMuMTIiLAogICAgIlByb2dyYW1taW5nIExhbmd1YWdlIDo6IFB5dGhvbiA6OiAzLjEzIiwKICAgICJQcm9ncmFtbWluZyBMYW5ndWFnZSA6OiBQeXRob24gOjogMy4xNCIsCiAgICAiRnJhbWV3b3JrIDo6IERqYW5nbyA6OiA1LjIiLAogICAgIkZyYW1ld29yayA6OiBEamFuZ28gOjogNi4wIiwKICAgICJGcmFtZXdvcmsgOjogRGphbmdvIDo6IDYuMSIsCiAgICAiVG9waWMgOjogRGF0YWJhc2UiLAogICAgIlRvcGljIDo6IFNvZnR3YXJlIERldmVsb3BtZW50IDo6IExpYnJhcmllcyA6OiBQeXRob24gTW9kdWxlcyIsCl0KZGVwZW5kZW5jaWVzID0gWwogICAgIkRqYW5nbz49NS4yLDw2LjIiLAogICAgInNxbGdsb3Q+PTMwLDwzMSIsCl0KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vZ2l0aHViLmNvbS95YXNzaW5iYWhyaS9Qb3N0Z3JlU1FMLUluZGV4LUFkdmlzb3ItZm9yLURqYW5nbyIKRG9jdW1lbnRhdGlvbiA9ICJodHRwczovL2dpdGh1Yi5jb20veWFzc2luYmFocmkvUG9zdGdyZVNRTC1JbmRleC1BZHZpc29yLWZvci1EamFuZ28jcmVhZG1lIgpJc3N1ZXMgPSAiaHR0cHM6Ly9naXRodWIuY29tL3lhc3NpbmJhaHJpL1Bvc3RncmVTUUwtSW5kZXgtQWR2aXNvci1mb3ItRGphbmdvL2lzc3VlcyIKQ2hhbmdlbG9nID0gImh0dHBzOi8vZ2l0aHViLmNvbS95YXNzaW5iYWhyaS9Qb3N0Z3JlU1FMLUluZGV4LUFkdmlzb3ItZm9yLURqYW5nby9yZWxlYXNlcyIKCltwcm9qZWN0Lm9wdGlvbmFsLWRlcGVuZGVuY2llc10KdGVzdCA9IFsKICAgICJwc3ljb3BnW2JpbmFyeV0+PTMuMiIsCiAgICAicHl0ZXN0Pj04IiwKICAgICJydWZmPj0wLjgiLApdCgpbdG9vbC5ydWZmXQp0YXJnZXQtdmVyc2lvbiA9ICJweTMxMCIKClt0b29sLnB5dGVzdC5pbmlfb3B0aW9uc10KdGVzdHBhdGhzID0gWyJ0ZXN0cyJdCm1hcmtlcnMgPSBbCiAgICAicG9zdGdyZXNxbDogcmVxdWlyZXMgYSBsaXZlIFBvc3RncmVTUUwgZGF0YWJhc2UiLApdCgpbdG9vbC5zZXR1cHRvb2xzLnBhY2thZ2VzLmZpbmRdCndoZXJlID0gWyIuIl0KaW5jbHVkZSA9IFsib3B0aW1pemVyKiJdCg==
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-index-optimizer"
+version = "0.2.1"
+description = "A workload-driven PostgreSQL index advisor for Django."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "BSD-2-Clause"
+license-files = ["LICENSE"]
+authors = [{name = "Yassin Bahri"}]
+keywords = [
+    "django",
+    "postgresql",
+    "postgres",
+    "database",
+    "indexes",
+    "index-advisor",
+    "index-optimization",
+    "performance",
+    "query-performance",
+    "query-optimization",
+    "pg-stat-statements",
+    "hypopg",
+    "database-performance",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Django",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Framework :: Django :: 6.1",
+    "Topic :: Database",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "Django>=5.2,<6.2",
+    "sqlglot>=30,<31",
+]
+
+[project.urls]
+Homepage = "https://github.com/yassinbahri/PostgreSQL-Index-Advisor-for-Django"
+Documentation = "https://github.com/yassinbahri/PostgreSQL-Index-Advisor-for-Django#readme"
+Issues = "https://github.com/yassinbahri/PostgreSQL-Index-Advisor-for-Django/issues"
+Changelog = "https://github.com/yassinbahri/PostgreSQL-Index-Advisor-for-Django/releases"
+
+[project.optional-dependencies]
+test = [
+    "psycopg[binary]>=3.2",
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "postgresql: requires a live PostgreSQL database",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["optimizer*"]
